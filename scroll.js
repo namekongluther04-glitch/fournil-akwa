@@ -2,13 +2,15 @@
    The hero video is a series of WebP frames drawn on a canvas as the visitor scrolls through #film.
    - the poster image shows at once (fast first paint); frames load after the page, coarse to fine
    - portrait phones get the 3:4 frames (assets/frames/m), others the 16:9 ones (assets/frames/d)
-   - reduced motion or data saver: the poster stays, no frames are downloaded
+   - phones load every 2nd frame, 3G every 4th; only a light first pass loads until the visitor moves
+   - reduced motion, data saver or 2G: the poster stays, no frames are downloaded
    Text "beats" inside #film use data-in / data-out (0 → 1 = start → end of the scroll). */
 (() => {
   const C = window.FILM, film = document.getElementById('film');
   if (!C || !film) return;
   const beats = [...film.querySelectorAll('[data-in]')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData;
+  const net = navigator.connection || {};
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g/.test(net.effectiveType || '');
   if (still) { film.classList.add('still'); beats.forEach(b => b.classList.add('on')); return; }
 
   const cv = film.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -16,10 +18,13 @@
   const dir = phone ? C.m : C.d, n = C.count, imgs = [], ready = [];
   let want = 0, shown = -1, queued = false;
 
-  const src = i => dir + 'f_' + String(i + 1).padStart(4, '0') + '.webp';
-  // load order: every 16th frame, then every 8th, 4th, 2nd, all → the film is scrubbable early
+  const src = i => dir + 'f_' + String(i + 1).padStart(4, '0') + '.webp' + (C.v ? '?v=' + C.v : '');
+  // how many frames this visitor needs: all on a computer, every 2nd on a phone, every 4th on 3G
+  const step = net.effectiveType === '3g' ? 4 : phone ? 2 : 1;
+  // load order: coarse to fine, so the film is scrubbable early
   const order = [];
-  for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += s) if (!order.includes(i)) order.push(i);
+  for (const s of [16, 8, 4, 2, 1]) if (s >= step) for (let i = 0; i < n; i += s) if (!order.includes(i)) order.push(i);
+  const first = Math.ceil(n / 8);                // light first pass; the rest waits until the visitor moves
 
   function fit() {
     const r = Math.min(devicePixelRatio || 1, 2);
@@ -49,19 +54,25 @@
     paint();
   }
 
-  let next = 0;
-  function loadMore() {                          // 6 downloads at a time
-    if (next >= order.length) return;
-    const i = order[next++], im = new Image();
-    im.decoding = 'async';
-    im.onload = () => { ready[i] = true; if (Math.abs(i - want) < 8) paint(); loadMore(); };
-    im.onerror = loadMore;
-    im.src = src(i); imgs[i] = im;
+  let next = 0, busy = 0, limit = first, started = false;
+  function pump() {                              // 6 downloads at a time
+    while (started && busy < 6 && next < Math.min(limit, order.length)) {
+      const i = order[next++], im = new Image();
+      busy++;
+      im.decoding = 'async';
+      im.onload = () => { busy--; ready[i] = true; if (Math.abs(i - want) < 8) paint(); pump(); };
+      im.onerror = () => { busy--; pump(); };
+      im.src = src(i); imgs[i] = im;
+    }
   }
-  function start() { for (let k = 0; k < 6; k++) loadMore(); }
+  function start() { started = true; pump(); }
+  const moves = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+  function wake() { moves.forEach(e => removeEventListener(e, wake)); limit = order.length; pump(); }
+  moves.forEach(e => addEventListener(e, wake, { passive: true }));
 
   addEventListener('resize', fit);
   addEventListener('scroll', onScroll, { passive: true });
   fit(); onScroll();
+  if (scrollY > 0) wake();                       // reloaded or linked part-way down the page
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();
