@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Fournil d'Akwa – Boulangerie à Douala</title>
+<meta name="description" content="Pain chaud dès 6 h, cuit au feu de bois chaque matin. Commandez sur WhatsApp, livraison rapide à Akwa et Bonanjo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%96%3C/text%3E%3C/svg%3E">
+<style>
+  /* ===== COULEURS : modifiez ici ===== */
+  :root{
+    --creme:#FBF4E6; --creme2:#F3E7D0; --brun:#5B3A1E; --or:#C98B2E;
+    --texte:#3E2812; --wa:#12803F; --wa-fonce:#0E6A33; --or-texte:#9A5F12;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--texte);line-height:1.55;font-size:17px}
+  h1,h2,h3,.prix{font-family:Georgia,"Times New Roman",serif;color:var(--brun)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.6rem,5vw,2.2rem);text-align:center;margin-bottom:8px}
+  .sous{text-align:center;color:#7a5a38;margin-bottom:30px}
+
+  /* Bouton WhatsApp */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 4px 14px rgba(18,128,63,.35);transition:.15s}
+  .btn:hover{background:var(--wa-fonce);transform:translateY(-1px)}
+  .btn svg{width:22px;height:22px;fill:#fff;flex:none}
+  .btn.petit{min-height:44px;padding:8px 18px;font-size:.95rem;box-shadow:none}
+
+  /* En-tête */
+  header{background:var(--creme);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--creme2)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px}
+  header img{height:54px;width:auto;mix-blend-mode:multiply} /* fond blanc du logo fondu dans la crème */
+
+  /* Hero */
+  .hero{position:relative;color:#fff;text-align:center;padding:90px 0 80px;background:#2b1a0a url("photos/pains.jpg") center/cover}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(35,20,8,.55),rgba(35,20,8,.7))}
+  .hero .wrap{position:relative}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,9vw,4.8rem);line-height:1.1;margin-bottom:16px;text-wrap:balance}
+  .hero p{font-size:1.15rem;max-width:560px;margin:0 auto 28px}
+  .hero .btn{font-size:1.15rem;padding:14px 32px}
+  .hero small{display:block;margin-top:14px;opacity:.9}
+
+  /* Pourquoi nous */
+  .atouts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .atout{background:#fff;border-radius:16px;padding:22px;text-align:center;border:1px solid var(--creme2)}
+  .atout .ico{font-size:2rem}
+  .atout h3{margin:6px 0 4px;font-size:1.15rem}
+
+  /* Produits */
+  .photos{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:22px}
+  .photos img{width:100%;height:260px;object-fit:cover;border-radius:16px}
+  .produits{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .produit{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--creme2)}
+  .produit h3{font-size:1.2rem}
+  .produit .desc{font-size:.92rem;color:#7a5a38;flex:1}
+  .prix{font-size:1.9rem;font-weight:900;color:var(--or-texte)}
+  .produit .emoji{font-size:2.2rem;line-height:1}
+
+  /* Étapes */
+  .etapes{background:var(--creme2)}
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+  .step{text-align:center;padding:0 10px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--brun);color:var(--creme);font:700 1.3rem Georgia,serif}
+  .step h3{font-size:1.1rem}
+
+  /* Avis */
+  .avis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .avis blockquote{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--creme2);border-top:4px solid var(--or)}
+  .etoiles{color:var(--or);letter-spacing:2px;font-size:1.1rem}
+  .avis p{margin:8px 0 12px;font-style:italic}
+  .avis cite{font-style:normal;font-weight:700;color:var(--brun);font-size:.95rem}
+
+  /* Formulaire */
+  .formulaire{max-width:560px;margin:0 auto;display:grid;gap:14px}
+  .formulaire label{display:grid;gap:6px;font-weight:600;color:var(--brun)}
+  .formulaire input[type=text],.formulaire input[type=tel],.formulaire textarea{font:inherit;font-weight:400;color:var(--texte);padding:12px 14px;border:2px solid var(--creme2);border-radius:12px;background:#fff;width:100%}
+  .formulaire input:focus,.formulaire textarea:focus{outline:none;border-color:var(--or)}
+  .formulaire .envoyer{border:0;cursor:pointer;font-family:inherit}
+  .formulaire .envoyer:disabled{opacity:.6;cursor:wait}
+  #form-statut{text-align:center;font-weight:700;min-height:1.5em}
+  #form-statut.ok{color:var(--wa)} #form-statut.erreur{color:#B3261E}
+
+  /* CTA + infos */
+  .final{background:var(--brun);color:var(--creme);text-align:center}
+  .final h2{color:var(--creme)}
+  .final p{margin-bottom:22px}
+  .infos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px;font-size:.98rem}
+  .infos div{background:rgba(255,255,255,.08);border-radius:12px;padding:14px}
+  .infos a{color:var(--creme)}
+  footer{background:#3b2410;color:#d9c7a8;text-align:center;font-size:.85rem;padding:16px}
+
+  /* Bouton flottant */
+  .flottant{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .flottant svg{width:32px;height:32px;fill:#fff}
+
+  body{padding-bottom:0}
+  @media(max-width:560px){
+    body{padding-bottom:84px}
+    section{padding:40px 0}
+    .photos img{height:190px}
+    header .btn{display:none}
+    header .wrap{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="logo.png" alt="Le Fournil d'Akwa – Boulangerie Douala">
+    <a class="btn petit" data-wa aria-label="Commander maintenant sur WhatsApp" href="#"><svg viewBox="0 0 32 32"><use href="#wa"/></svg><span>Commander maintenant</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Pain chaud dès 6&nbsp;h, cuit au feu de bois</h1>
+      <p>Baguettes, croissants et gâteaux d'anniversaire. Livrés rapidement chez vous ou à votre bureau, à Akwa et Bonanjo.</p>
+      <a class="btn" data-wa aria-label="Commander maintenant sur WhatsApp" href="#"><svg viewBox="0 0 32 32"><use href="#wa"/></svg>Commander maintenant</a>
+      <small>Ouvert 7 j/7 · de 6 h à 20 h</small>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="atouts">
+        <div class="atout"><div class="ico">🔥</div><h3>Feu de bois</h3><p>Notre pain est cuit chaque matin au feu de bois.</p></div>
+        <div class="atout"><div class="ico">🥖</div><h3>Chaud dès 6 h</h3><p>Avant le travail, votre pain sort du four.</p></div>
+        <div class="atout"><div class="ico">🛵</div><h3>Livraison rapide</h3><p>À Akwa et à Bonanjo, chez vous ou au bureau.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="produits">
+    <div class="wrap">
+      <h2>Nos produits et nos prix</h2>
+      <p class="sous">Touchez « Commander maintenant » : le message s'écrit tout seul dans WhatsApp.</p>
+      <div class="photos">
+        <img src="photos/croissants.jpg" alt="Croissants dorés servis avec de la confiture" loading="lazy">
+        <img src="photos/vitrine.jpg" alt="Étagères de pains frais de la boulangerie" loading="lazy">
+      </div>
+      <div class="produits" id="produits-liste"></div>
+    </div>
+  </section>
+
+  <section class="etapes">
+    <div class="wrap">
+      <h2>Comment ça marche ?</h2>
+      <p class="sous">Simple comme bonjour.</p>
+      <div class="steps">
+        <div class="step"><h3>Écrivez-nous</h3><p>Dites-nous ce que vous voulez sur WhatsApp.</p></div>
+        <div class="step"><h3>On confirme</h3><p>Nous vous répondons avec le total et l'heure.</p></div>
+        <div class="step"><h3>Vous êtes livré</h3><p>Pain encore chaud, à Akwa ou Bonanjo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Ils nous font confiance</h2>
+      <p class="sous">Ce que disent nos clients du quartier.</p>
+      <!-- EXEMPLE : avis fictifs à remplacer par de vrais avis (voir AVIS dans le script) -->
+      <div class="avis" id="avis-liste"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Une question ? Écrivez-nous</h2>
+      <p class="sous">Laissez votre nom et votre numéro, nous vous rappelons vite.</p>
+      <form id="form-contact" class="formulaire" novalidate>
+        <label>Votre nom
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Votre téléphone
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="6 XX XX XX XX" required>
+        </label>
+        <label>Votre message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none"> <!-- anti-spam, ne pas toucher -->
+        <button type="submit" class="btn envoyer">Envoyer mon message</button>
+        <p id="form-statut" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Votre pain chaud demain matin ?</h2>
+      <p>Commandez maintenant sur WhatsApp, on s'occupe du reste.</p>
+      <a class="btn" data-wa aria-label="Commander maintenant sur WhatsApp" href="#"><svg viewBox="0 0 32 32"><use href="#wa"/></svg>Commander maintenant</a>
+      <div class="infos" id="infos"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="pied"></footer>
+
+<a class="flottant" data-wa href="#" aria-label="Commander sur WhatsApp"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></a>
+
+<!-- Icône WhatsApp (ne pas modifier) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.8 1.5 5.6 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4c-1-1.600-1.5-3.400-1.5-5.300C5.6 9.800 10.300 5.200 16 5.200S26.400 9.800 26.400 15.500 21.700 26 16 26zm5.700-7.800c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.6l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700 3 1.200 3 .8 3.600.8.600-.1 1.900-.8 2.200-1.5.3-.7.300-1.400.2-1.5-.1-.1-.3-.2-.6-.4z"/></symbol></svg>
+
+<script>
+/* =====================================================
+   MODIFIER ICI : toutes les infos du site sont ici
+   ===================================================== */
+const CONFIG = {
+  nom: "Le Fournil d'Akwa",
+  whatsapp: "237600000000",           // format 237… sans + ni espaces
+  email: "contact@fournil-akwa.cm",
+  adresse: "Rue Joss, Akwa, Douala",
+  horaires: "6 h – 20 h, 7 j/7",
+  facebook: "https://www.facebook.com/",   // collez ici le lien de la page Facebook
+  messageAccueil: "Bonjour Le Fournil d'Akwa, je voudrais passer une commande.",
+  web3formsKey: "984b2392-b69e-4dd1-82e1-fe76b5c027c0",   // clé Web3Forms (les messages arrivent par e-mail)
+  messageFlottant: "Bonjour, je viens du site, je voudrais commander."   // bouton rond toujours visible
+};
+
+// Produits : emoji, nom, prix (texte affiché), petite description
+const PRODUITS = [
+  { emoji: "🥖", nom: "Baguette",          prix: "150 FCFA",       desc: "Croustillante, cuite au feu de bois." },
+  { emoji: "🍞", nom: "Pain de mie",       prix: "800 FCFA",       desc: "Moelleux, idéal pour les petits-déjeuners." },
+  { emoji: "🥐", nom: "Croissant",         prix: "350 FCFA",       desc: "Pur beurre, doré et feuilleté." },
+  { emoji: "🍫", nom: "Pain au chocolat",  prix: "350 FCFA",       desc: "Fondant, encore tiède le matin." },
+  { emoji: "🎂", nom: "Gâteau d'anniversaire", prix: "dès 8 000 FCFA", desc: "Sur commande : dites-nous la date et le nombre de personnes." }
+];
+
+// Avis clients — EXEMPLES À REMPLACER par de vrais avis de clients
+const AVIS = [
+  { texte: "Le pain est encore chaud quand il arrive. Mes enfants adorent les croissants !", qui: "Une maman, Bonanjo" },
+  { texte: "On commande pour toute l'équipe avant 8 h. Livraison rapide, jamais en retard.", qui: "Un bureau, Akwa" },
+  { texte: "Gâteau d'anniversaire magnifique et très bon. Tout le monde en a repris.", qui: "Une cliente, Akwa" }
+];
+
+/* ===== Code du site (pas besoin d'y toucher) ===== */
+const wa = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON = '<svg viewBox="0 0 32 32"><use href="#wa"/></svg>';
+
+document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(CONFIG.messageAccueil));
+document.querySelector('.flottant').href = wa(CONFIG.messageFlottant);
+
+document.getElementById('produits-liste').innerHTML = PRODUITS.map(p => `
+  <article class="produit">
+    <div class="emoji" aria-hidden="true">${p.emoji||""}</div>
+    <h3>${esc(p.nom)}</h3>
+    <p class="desc">${esc(p.desc)}</p>
+    <div class="prix">${esc(p.prix)}</div>
+    <a class="btn petit" href="${wa(`Bonjour, je voudrais commander : ${p.nom} (${p.prix})`)}">${ICON}Commander maintenant</a>
+  </article>`).join('');
+
+document.getElementById('avis-liste').innerHTML = AVIS.map(a => `
+  <blockquote>
+    <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+    <p>« ${esc(a.texte)} »</p>
+    <cite>${esc(a.qui)}</cite>
+  </blockquote>`).join('');
+
+document.getElementById('infos').innerHTML = `
+  <div>📍 ${esc(CONFIG.adresse)}</div>
+  <div>🕕 ${esc(CONFIG.horaires)}</div>
+  <div>✉️ <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></div>
+  <div>👍 <a href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener">Page Facebook</a></div>`;
+
+/* Formulaire de contact (Web3Forms) */
+const form = document.getElementById('form-contact');
+const statut = document.getElementById('form-statut');
+const bouton = form.querySelector('button');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  statut.className = '';
+  if (!form.reportValidity()) { statut.textContent = 'Merci de remplir les trois champs.'; statut.className = 'erreur'; return; }
+  const d = new FormData(form);
+  d.append('access_key', CONFIG.web3formsKey);
+  d.append('subject', `Message du site – ${CONFIG.nom}`);
+  d.append('from_name', CONFIG.nom);
+  bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: d });
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.message || 'Erreur');
+    form.reset();
+    statut.textContent = '✅ Merci ! Votre message est bien envoyé. Nous vous répondons très vite.';
+    statut.className = 'ok';
+  } catch (err) {
+    statut.textContent = "Oups, l'envoi a échoué. Écrivez-nous plutôt sur WhatsApp.";
+    statut.className = 'erreur';
+  } finally {
+    bouton.disabled = false; bouton.textContent = 'Envoyer mon message';
+  }
+});
+
+document.getElementById('pied').textContent = `© ${new Date().getFullYear()} ${CONFIG.nom} · Boulangerie artisanale, Akwa – Douala`;
+</script>
+</body>
+</html>
